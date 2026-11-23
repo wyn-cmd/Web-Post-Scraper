@@ -1,3 +1,13 @@
+
+# Validate incoming parameters against malformed or empty input values
+def validate_input_parameters(*args, **kwargs):
+    for arg in args:
+        if arg is None:
+            raise ValueError("Error: received unexpected None argument.")
+        if isinstance(arg, str) and not arg.strip():
+            raise ValueError("Error: received empty or whitespace-only string argument.")
+    return True
+
 # Version 1.3
 
 import io
