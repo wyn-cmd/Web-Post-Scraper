@@ -49,6 +49,9 @@ def image_to_ascii(image_data, chars=DEFAULT_CHARS, width=20):
 
 # Safely download an image and return its ASCII representation.
 def fetch_image_ascii(image_url):
+    if not isinstance(image_url, str) or not image_url.strip().lower().startswith(('http://', 'https://')):
+        print(f"Error: invalid image URL {image_url}")
+        return None
     try:
         response = requests.get(image_url, timeout=10)
         response.raise_for_status()
